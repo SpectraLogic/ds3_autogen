@@ -15,8 +15,11 @@
 
 package com.spectralogic.ds3autogen.go.generators.client.command
 
+import com.spectralogic.ds3autogen.api.models.apispec.Ds3Request
+import com.spectralogic.ds3autogen.go.models.client.Command
 import com.spectralogic.ds3autogen.go.models.client.CustomBuildLine
 import com.spectralogic.ds3autogen.go.models.client.RequestBuildLine
+import com.spectralogic.ds3autogen.utils.Ds3RequestClassificationUtil.isCompleteBlobRequest
 import java.util.*
 
 /**
@@ -24,6 +27,21 @@ import java.util.*
  * Adds checksum and metadata to the request construction.
  */
 class GetObjectCommandGenerator : BaseCommandGenerator() {
+
+    override fun generate(ds3Request: Ds3Request): Command {
+        val command = super.generate(ds3Request)
+        if (isCompleteBlobRequest(ds3Request)) {
+            command.includeLogger = true
+        }
+        return command
+    }
+
+    /**
+     * GetObject does not use the logger in its response constructor
+     */
+    override fun includeLogger(): Boolean {
+        return false
+    }
 
     /**
      * Retrieves the request builder line that adds the optional checksum.

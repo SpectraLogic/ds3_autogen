@@ -59,7 +59,7 @@ data class ParseChildNodeAsDs3Type(
         val paramName: String) : ParseElement {
 
     override val parsingCode: String
-        get() { return "$modelName.$paramName.parse(&child, aggErr)" }
+        get() { return "$modelName.$paramName.parse(&child, aggErr, logger)" }
 }
 
 /**
@@ -74,7 +74,7 @@ data class ParseChildNodeAsNullableDs3Type(
     override val parsingCode: String
         get() {
             return "var model $childType\n" +
-                    goIndent(3) + "model.parse(&child, aggErr)\n" +
+                    goIndent(3) + "model.parse(&child, aggErr, logger)\n" +
                     goIndent(3) + "$modelName.$paramName = &model"
         }
 }
@@ -91,7 +91,7 @@ data class ParseChildNodeAsSlice(
         val childType: String) : ParseElement {
 
     override val parsingCode: String
-        get() { return "$modelName.$paramName = parse${childType}Slice(\"$childXmlTag\", child.Children, aggErr)" }
+        get() { return "$modelName.$paramName = parse${childType}Slice(\"$childXmlTag\", child.Children, aggErr, logger)" }
 }
 
 /**
@@ -144,7 +144,7 @@ data class ParseChildNodeAddToSlice(
     override val parsingCode: String
         get() {
             return "var model $childType\n" +
-                    goIndent(3) + "model.parse(&child, aggErr)\n" +
+                    goIndent(3) + "model.parse(&child, aggErr, logger)\n" +
                     goIndent(3) + "$modelName.$paramName = append($modelName.$paramName, model)"
         }
 }
@@ -183,7 +183,7 @@ data class ParseChildNodeAsCommonPrefix(
     override val parsingCode: String
         get() {
             return "var prefixes []string\n" +
-                    goIndent(3) + "prefixes = parseStringSlice(\"Prefix\", child.Children, aggErr)\n" +
+                    goIndent(3) + "prefixes = parseStringSlice(\"Prefix\", child.Children, aggErr, logger)\n" +
                     goIndent(3) +"$modelName.$paramName = append($modelName.$paramName, prefixes...)"
         }
 }

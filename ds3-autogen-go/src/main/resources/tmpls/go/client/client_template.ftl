@@ -33,7 +33,7 @@ func (client *Client) ${cmd.name}(ctx context.Context, request *models.${cmd.nam
 	}
 
 	// Create a response object based on the result.
-	return models.New${cmd.name}Response(response)
+	return models.New${cmd.name}Response(response<#if cmd.includeLogger>, client.Logger</#if>)
 }
 </#list>
 <#list commandsWithRedirect as cmd>
@@ -60,6 +60,6 @@ func (client *Client) ${cmd.name}(ctx context.Context, request *models.${cmd.nam
 	}
 
 	// Create a response object based on the result.
-	return models.New${cmd.name}Response(response)
+	return models.New${cmd.name}Response(response<#if cmd.includeLogger>, client.Logger</#if>)
 }
 </#list>

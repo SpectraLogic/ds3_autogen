@@ -25,4 +25,6 @@ data class Response(
         val payloadFields: ImmutableList<ResponseStructField>, //Payload fields, used by templates for aligned struct emission
         val expectedCodes: String,
         val parseResponseMethod: String, //Contains the Go code for the parse method if one is needed, else empty
-        val responseCodes: ImmutableList<ResponseCode>)
+        val responseCodes: ImmutableList<ResponseCode>) {
+    var includeLogger: Boolean = true
+}
