@@ -21,7 +21,6 @@ func (${name?uncap_first} ${name}) String() string {
 		return "${const}"
 </#list>
 	default:
-		log.Printf("Error: invalid ${name} represented by '%d'", ${name?uncap_first})
 		return ""
 	}
 }

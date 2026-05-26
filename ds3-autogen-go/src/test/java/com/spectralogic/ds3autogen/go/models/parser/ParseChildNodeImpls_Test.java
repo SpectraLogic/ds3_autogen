@@ -49,7 +49,7 @@ public class ParseChildNodeImpls_Test {
 
     @Test
     public void ParseChildNodeAsDs3TypeTest() {
-        final String expected = String.format("%s.%s.parse(&child, aggErr)", MODEL_NAME, PARAM_NAME);
+        final String expected = String.format("%s.%s.parse(&child, aggErr, logger)", MODEL_NAME, PARAM_NAME);
 
         final ParseElement parseElement = new ParseChildNodeAsDs3Type(XML_TAG, MODEL_NAME, PARAM_NAME);
         assertThat(parseElement.getXmlTag(), is(XML_TAG));
@@ -59,7 +59,7 @@ public class ParseChildNodeImpls_Test {
     @Test
     public void ParseChildNodeAsSliceTest() {
         final String childTag = "ChildTag";
-        final String expected = String.format("%s.%s = parse%sSlice(\"%s\", child.Children, aggErr)", MODEL_NAME, PARAM_NAME, CHILD_TYPE, childTag);
+        final String expected = String.format("%s.%s = parse%sSlice(\"%s\", child.Children, aggErr, logger)", MODEL_NAME, PARAM_NAME, CHILD_TYPE, childTag);
 
         final ParseElement parseElement = new ParseChildNodeAsSlice(XML_TAG, childTag, MODEL_NAME, PARAM_NAME, CHILD_TYPE);
         assertThat(parseElement.getXmlTag(), is(XML_TAG));
@@ -69,7 +69,7 @@ public class ParseChildNodeImpls_Test {
     @Test
     public void ParseChildNodeAddToSliceTest() {
         final String expected = String.format("var model %s\n" +
-                "\t\t\tmodel.parse(&child, aggErr)\n" +
+                "\t\t\tmodel.parse(&child, aggErr, logger)\n" +
                 "\t\t\t%s.%s = append(%s.%s, model)", CHILD_TYPE, MODEL_NAME, PARAM_NAME, MODEL_NAME, PARAM_NAME);
 
         final ParseElement parseElement = new ParseChildNodeAddToSlice(XML_TAG, MODEL_NAME, PARAM_NAME, CHILD_TYPE);
@@ -119,7 +119,7 @@ public class ParseChildNodeImpls_Test {
     @Test
     public void ParseChildNodeAsCommonPrefixTest() {
         final String expected = String.format("var prefixes []string\n" +
-                "\t\t\tprefixes = parseStringSlice(\"Prefix\", child.Children, aggErr)\n" +
+                "\t\t\tprefixes = parseStringSlice(\"Prefix\", child.Children, aggErr, logger)\n" +
                 "\t\t\t%s.%s = append(%s.%s, prefixes...)", MODEL_NAME, PARAM_NAME, MODEL_NAME, PARAM_NAME);
 
         final ParseElement parseElement = new ParseChildNodeAsCommonPrefix(MODEL_NAME, PARAM_NAME);
@@ -130,7 +130,7 @@ public class ParseChildNodeImpls_Test {
     @Test
     public void ParseChildNodeAsNullableDs3TypeTest() {
         final String expected = String.format("var model %s\n" +
-                "\t\t\tmodel.parse(&child, aggErr)\n" +
+                "\t\t\tmodel.parse(&child, aggErr, logger)\n" +
                 "\t\t\t%s.%s = &model", CHILD_TYPE, MODEL_NAME, PARAM_NAME);
 
         final ParseElement parseElement = new ParseChildNodeAsNullableDs3Type(XML_TAG, MODEL_NAME, PARAM_NAME, CHILD_TYPE);

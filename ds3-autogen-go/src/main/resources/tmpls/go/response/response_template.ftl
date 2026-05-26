@@ -16,7 +16,7 @@ type ${name} struct {
 ${parseResponseMethod}
 </#if>
 
-func New${name}(webResponse WebResponse) (*${name}, error) {
+func New${name}(webResponse WebResponse<#if includeLogger>, logger sdk_log.Logger</#if>) (*${name}, error) {
 	defer webResponse.Body().Close()
 	expectedStatusCodes := []int{${expectedCodes}}
 

@@ -35,6 +35,13 @@ class GetObjectResponseGenerator : BaseResponseGenerator() {
     }
 
     /**
+     * GetObjectResponse does not use the logger
+     */
+    override fun includeLogger(): Boolean {
+        return false
+    }
+
+    /**
      * Converts a Ds3ResponseCode into a ResponseCode model which contains the Go
      * code for parsing the specified response.
      */

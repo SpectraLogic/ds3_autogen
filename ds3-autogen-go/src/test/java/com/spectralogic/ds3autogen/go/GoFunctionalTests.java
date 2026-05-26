@@ -74,11 +74,11 @@ public class GoFunctionalTests {
 
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewSimpleNoPayloadResponse(webResponse WebResponse) (*SimpleNoPayloadResponse, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewSimpleNoPayloadResponse(webResponse WebResponse, logger sdk_log.Logger) (*SimpleNoPayloadResponse, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "return &SimpleNoPayloadResponse{Headers: webResponse.Header()}, nil"));
 
-        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse)"));
+        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse, logger sdk_log.Logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -129,15 +129,15 @@ public class GoFunctionalTests {
         assertFalse(containsNormalized(responseCode, "`xml:\"Bucket\"`"));
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewSimpleWithPayloadResponse(webResponse WebResponse) (*SimpleWithPayloadResponse, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewSimpleWithPayloadResponse(webResponse WebResponse, logger sdk_log.Logger) (*SimpleWithPayloadResponse, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{204}"));
         assertTrue(containsNormalized(responseCode, "var body SimpleWithPayloadResponse"));
-        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse); err != nil {"));
+        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse, logger); err != nil {"));
         assertTrue(containsNormalized(responseCode, "body.Headers = webResponse.Header()"));
         assertTrue(containsNormalized(responseCode, "return &body, nil"));
 
-        assertTrue(containsNormalized(responseCode, "func (simpleWithPayloadResponse *SimpleWithPayloadResponse) parse(webResponse WebResponse) error {"));
-        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &simpleWithPayloadResponse.Bucket)"));
+        assertTrue(containsNormalized(responseCode, "func (simpleWithPayloadResponse *SimpleWithPayloadResponse) parse(webResponse WebResponse, logger sdk_log.Logger) error {"));
+        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &simpleWithPayloadResponse.Bucket, logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -186,11 +186,11 @@ public class GoFunctionalTests {
 
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewDeleteBucketAclSpectraS3Response(webResponse WebResponse) (*DeleteBucketAclSpectraS3Response, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewDeleteBucketAclSpectraS3Response(webResponse WebResponse, logger sdk_log.Logger) (*DeleteBucketAclSpectraS3Response, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{204}"));
         assertTrue(containsNormalized(responseCode, "return &DeleteBucketAclSpectraS3Response{Headers: webResponse.Header()}, nil"));
 
-        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse)"));
+        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse, logger sdk_log.Logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -247,15 +247,15 @@ public class GoFunctionalTests {
         assertFalse(containsNormalized(responseCode, "`xml:\"PhysicalPlacement\"`"));
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewVerifyPhysicalPlacementForObjectsSpectraS3Response(webResponse WebResponse) (*VerifyPhysicalPlacementForObjectsSpectraS3Response, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewVerifyPhysicalPlacementForObjectsSpectraS3Response(webResponse WebResponse, logger sdk_log.Logger) (*VerifyPhysicalPlacementForObjectsSpectraS3Response, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "var body VerifyPhysicalPlacementForObjectsSpectraS3Response"));
-        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse); err != nil {"));
+        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse, logger); err != nil {"));
         assertTrue(containsNormalized(responseCode, "body.Headers = webResponse.Header()"));
         assertTrue(containsNormalized(responseCode, "return &body, nil"));
 
-        assertTrue(containsNormalized(responseCode, "func (verifyPhysicalPlacementForObjectsSpectraS3Response *VerifyPhysicalPlacementForObjectsSpectraS3Response) parse(webResponse WebResponse) error {"));
-        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &verifyPhysicalPlacementForObjectsSpectraS3Response.PhysicalPlacement)"));
+        assertTrue(containsNormalized(responseCode, "func (verifyPhysicalPlacementForObjectsSpectraS3Response *VerifyPhysicalPlacementForObjectsSpectraS3Response) parse(webResponse WebResponse, logger sdk_log.Logger) error {"));
+        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &verifyPhysicalPlacementForObjectsSpectraS3Response.PhysicalPlacement, logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -306,17 +306,17 @@ public class GoFunctionalTests {
         assertFalse(containsNormalized(responseCode, "`xml:\"MasterObjectList\"`"));
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewReplicatePutJobSpectraS3Response(webResponse WebResponse) (*ReplicatePutJobSpectraS3Response, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewReplicatePutJobSpectraS3Response(webResponse WebResponse, logger sdk_log.Logger) (*ReplicatePutJobSpectraS3Response, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200, 204}"));
         assertTrue(containsNormalized(responseCode, "var body ReplicatePutJobSpectraS3Response"));
-        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse); err != nil {"));
+        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse, logger); err != nil {"));
         assertTrue(containsNormalized(responseCode, "body.Headers = webResponse.Header()"));
         assertTrue(containsNormalized(responseCode, "return &body, nil"));
 
         assertTrue(containsNormalized(responseCode, "return &ReplicatePutJobSpectraS3Response{Headers: webResponse.Header()}, nil"));
 
-        assertTrue(containsNormalized(responseCode, "func (replicatePutJobSpectraS3Response *ReplicatePutJobSpectraS3Response) parse(webResponse WebResponse) error {"));
-        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, replicatePutJobSpectraS3Response.MasterObjectList)"));
+        assertTrue(containsNormalized(responseCode, "func (replicatePutJobSpectraS3Response *ReplicatePutJobSpectraS3Response) parse(webResponse WebResponse, logger sdk_log.Logger) error {"));
+        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, replicatePutJobSpectraS3Response.MasterObjectList, logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -374,15 +374,15 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
         assertFalse(containsNormalized(responseCode, "`xml:\"CompleteMultipartUploadResult\"`"));
-        assertTrue(containsNormalized(responseCode, "func NewCompleteMultiPartUploadResponse(webResponse WebResponse) (*CompleteMultiPartUploadResponse, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewCompleteMultiPartUploadResponse(webResponse WebResponse, logger sdk_log.Logger) (*CompleteMultiPartUploadResponse, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "var body CompleteMultiPartUploadResponse"));
-        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse); err != nil {"));
+        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse, logger); err != nil {"));
         assertTrue(containsNormalized(responseCode, "body.Headers = webResponse.Header()"));
         assertTrue(containsNormalized(responseCode, "return &body, nil"));
 
-        assertTrue(containsNormalized(responseCode, "func (completeMultiPartUploadResponse *CompleteMultiPartUploadResponse) parse(webResponse WebResponse) error {"));
-        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &completeMultiPartUploadResponse.CompleteMultipartUploadResult)"));
+        assertTrue(containsNormalized(responseCode, "func (completeMultiPartUploadResponse *CompleteMultiPartUploadResponse) parse(webResponse WebResponse, logger sdk_log.Logger) error {"));
+        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &completeMultiPartUploadResponse.CompleteMultipartUploadResult, logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -400,7 +400,7 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(client, "WithHttpVerb(HTTP_VERB_POST)."));
         assertTrue(containsNormalized(client, "WithPath(\"/\"+request.BucketName+\"/\"+request.ObjectName)."));
         assertTrue(containsNormalized(client, "WithQueryParam(\"upload_id\", request.UploadId)."));
-        assertTrue(containsNormalized(client, "WithReadCloser(buildPartsListStream(request.Parts))."));
+        assertTrue(containsNormalized(client, "return models.NewCompleteMultiPartUploadResponse(response, client.Logger)"));
     }
 
     @Test
@@ -439,15 +439,15 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
         assertFalse(containsNormalized(responseCode, "`xml:\"DeleteResult\"`"));
 
-        assertTrue(containsNormalized(responseCode, "func NewDeleteObjectsResponse(webResponse WebResponse) (*DeleteObjectsResponse, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewDeleteObjectsResponse(webResponse WebResponse, logger sdk_log.Logger) (*DeleteObjectsResponse, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "var body DeleteObjectsResponse"));
-        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse); err != nil {"));
+        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse, logger); err != nil {"));
         assertTrue(containsNormalized(responseCode, "body.Headers = webResponse.Header()"));
         assertTrue(containsNormalized(responseCode, "return &body, nil"));
 
-        assertTrue(containsNormalized(responseCode, "func (deleteObjectsResponse *DeleteObjectsResponse) parse(webResponse WebResponse) error {"));
-        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &deleteObjectsResponse.DeleteResult)"));
+        assertTrue(containsNormalized(responseCode, "func (deleteObjectsResponse *DeleteObjectsResponse) parse(webResponse WebResponse, logger sdk_log.Logger) error {"));
+        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &deleteObjectsResponse.DeleteResult, logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -466,7 +466,7 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(client, "WithPath(\"/\"+request.BucketName)."));
         assertTrue(containsNormalized(client, "WithQueryParam(\"delete\", \"\")."));
         assertTrue(containsNormalized(client, "WithOptionalVoidQueryParam(\"roll_back\", request.RollBack)."));
-        assertTrue(containsNormalized(client, "WithReadCloser(buildDeleteObjectsPayload(request.ObjectNames))."));
+        assertTrue(containsNormalized(client, "return models.NewDeleteObjectsResponse(response, client.Logger)"));
     }
 
     @Test
@@ -497,11 +497,11 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(responseCode, "Content string"));
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewGetJobToReplicateSpectraS3Response(webResponse WebResponse) (*GetJobToReplicateSpectraS3Response, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewGetJobToReplicateSpectraS3Response(webResponse WebResponse, logger sdk_log.Logger) (*GetJobToReplicateSpectraS3Response, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "return &GetJobToReplicateSpectraS3Response{Content: content, Headers: webResponse.Header()}, nil"));
 
-        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse)"));
+        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse, logger sdk_log.Logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -520,6 +520,7 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(client, "WithHttpVerb(HTTP_VERB_GET)."));
         assertTrue(containsNormalized(client, "WithPath(\"/_rest_/job/\"+request.JobId)"));
         assertTrue(containsNormalized(client, "WithQueryParam(\"replicate\", \"\")."));
+        assertTrue(containsNormalized(client, "return models.NewGetJobToReplicateSpectraS3Response(response, client.Logger)"));
     }
 
     @Test
@@ -588,7 +589,7 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(responseCode, "return &GetObjectResponse{Content: webResponse.Body(), Headers: webResponse.Header()}, nil"));
         assertFalse(responseCode.contains("return &GetObjectResponse{Headers: webResponse.Header()}, nil"));
 
-        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse)"));
+        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse, logger sdk_log.Logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -607,6 +608,54 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(client, "WithPath(\"/\"+request.BucketName+\"/\"+request.ObjectName)."));
         assertTrue(containsNormalized(client, "WithOptionalQueryParam(\"job\", request.Job)."));
         assertTrue(containsNormalized(client, "WithOptionalQueryParam(\"offset\", networking.Int64PtrToStrPtr(request.Offset))."));
+        assertTrue(containsNormalized(client, "WithChecksum(request.Checksum)."));
+        assertTrue(containsNormalized(client, "WithHeaders(request.Metadata)."));
+        assertTrue(containsNormalized(client, "return models.NewGetObjectResponse(response)"));
+    }
+
+    @Test
+    public void completeBlobTest() throws IOException, TemplateModelException {
+        final FileUtils fileUtils = mock(FileUtils.class);
+        final GoTestCodeUtil codeGenerator = new GoTestCodeUtil(fileUtils);
+
+        codeGenerator.generateCode(fileUtils, "/input/completeBlob.xml");
+
+        // Verify Request file was generated
+        final String requestCode = codeGenerator.getRequestCode();
+        CODE_LOGGER.logFile(requestCode, FileTypeToLog.REQUEST);
+        assertTrue(hasContent(requestCode));
+
+        // test request struct
+        assertTrue(containsNormalized(requestCode, "BucketName string"));
+        assertTrue(containsNormalized(requestCode, "ObjectName string"));
+        assertTrue(containsNormalized(requestCode, "Blob string"));
+        assertTrue(containsNormalized(requestCode, "Job string"));
+        assertTrue(containsNormalized(requestCode, "Size *int64"));
+        assertTrue(containsNormalized(requestCode, "Checksum Checksum"));
+        assertTrue(containsNormalized(requestCode, "Metadata map[string]string"));
+
+        // test constructor
+        assertTrue(containsNormalized(requestCode, "func NewCompleteBlobRequest(bucketName string, objectName string, blob string, job string) *CompleteBlobRequest {"));
+
+        // Verify Response file was generated
+        final String responseCode = codeGenerator.getResponseCode();
+        CODE_LOGGER.logFile(responseCode, FileTypeToLog.RESPONSE);
+        assertTrue(hasContent(responseCode));
+
+        assertTrue(containsNormalized(responseCode, "func NewCompleteBlobResponse(webResponse WebResponse, logger sdk_log.Logger) (*CompleteBlobResponse, error) {"));
+
+        // Verify that the client code was generated
+        final String client = codeGenerator.getClientCode(HttpVerb.POST);
+        CODE_LOGGER.logFile(client, FileTypeToLog.CLIENT);
+        assertTrue(hasContent(client));
+        assertTrue(containsNormalized(client, "func (client *Client) CompleteBlob(ctx context.Context, request *models.CompleteBlobRequest) (*models.CompleteBlobResponse, error) {"));
+        assertTrue(containsNormalized(client, "return models.NewCompleteBlobResponse(response, client.Logger)"));
+
+        assertTrue(containsNormalized(client, "WithHttpVerb(HTTP_VERB_POST)."));
+        assertTrue(containsNormalized(client, "WithPath(\"/\"+request.BucketName+\"/\"+request.ObjectName)."));
+        assertTrue(containsNormalized(client, "WithQueryParam(\"blob\", request.Blob)."));
+        assertTrue(containsNormalized(client, "WithQueryParam(\"job\", request.Job)."));
+        assertTrue(containsNormalized(client, "WithOptionalQueryParam(\"size\", networking.Int64PtrToStrPtr(request.Size))."));
         assertTrue(containsNormalized(client, "WithChecksum(request.Checksum)."));
         assertTrue(containsNormalized(client, "WithHeaders(request.Metadata)."));
     }
@@ -658,14 +707,14 @@ public class GoFunctionalTests {
         assertFalse(containsNormalized(responseCode, "`xml:\"AzureDataReplicationRuleList\"`"));
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewGetAzureDataReplicationRulesSpectraS3Response(webResponse WebResponse) (*GetAzureDataReplicationRulesSpectraS3Response, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewGetAzureDataReplicationRulesSpectraS3Response(webResponse WebResponse, logger sdk_log.Logger) (*GetAzureDataReplicationRulesSpectraS3Response, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
-        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse); err != nil {"));
+        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse, logger); err != nil {"));
         assertTrue(containsNormalized(responseCode, "body.Headers = webResponse.Header()"));
         assertTrue(containsNormalized(responseCode, "return &body, nil"));
 
-        assertTrue(containsNormalized(responseCode, "func (getAzureDataReplicationRulesSpectraS3Response *GetAzureDataReplicationRulesSpectraS3Response) parse(webResponse WebResponse) error {"));
-        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &getAzureDataReplicationRulesSpectraS3Response.AzureDataReplicationRuleList)"));
+        assertTrue(containsNormalized(responseCode, "func (getAzureDataReplicationRulesSpectraS3Response *GetAzureDataReplicationRulesSpectraS3Response) parse(webResponse WebResponse, logger sdk_log.Logger) error {"));
+        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &getAzureDataReplicationRulesSpectraS3Response.AzureDataReplicationRuleList, logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -693,6 +742,7 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(client, "WithOptionalQueryParam(\"state\", networking.InterfaceToStrPtr(request.State))."));
         assertTrue(containsNormalized(client, "WithOptionalQueryParam(\"target_id\", request.TargetId)."));
         assertTrue(containsNormalized(client, "WithOptionalQueryParam(\"type\", networking.InterfaceToStrPtr(request.DataReplicationRuleType))."));
+        assertTrue(containsNormalized(client, "return models.NewGetAzureDataReplicationRulesSpectraS3Response(response, client.Logger)"));
     }
 
     @Test
@@ -737,14 +787,14 @@ public class GoFunctionalTests {
         assertFalse(containsNormalized(responseCode, "`xml:\"AzureDataReplicationRule\"`"));
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewPutAzureDataReplicationRuleSpectraS3Response(webResponse WebResponse) (*PutAzureDataReplicationRuleSpectraS3Response, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewPutAzureDataReplicationRuleSpectraS3Response(webResponse WebResponse, logger sdk_log.Logger) (*PutAzureDataReplicationRuleSpectraS3Response, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{201}"));
-        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse); err != nil {"));
+        assertTrue(containsNormalized(responseCode, "if err := body.parse(webResponse, logger); err != nil {"));
         assertTrue(containsNormalized(responseCode, "body.Headers = webResponse.Header()"));
         assertTrue(containsNormalized(responseCode, "return &body, nil"));
 
-        assertTrue(containsNormalized(responseCode, "func (putAzureDataReplicationRuleSpectraS3Response *PutAzureDataReplicationRuleSpectraS3Response) parse(webResponse WebResponse) error {"));
-        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &putAzureDataReplicationRuleSpectraS3Response.AzureDataReplicationRule)"));
+        assertTrue(containsNormalized(responseCode, "func (putAzureDataReplicationRuleSpectraS3Response *PutAzureDataReplicationRuleSpectraS3Response) parse(webResponse WebResponse, logger sdk_log.Logger) error {"));
+        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &putAzureDataReplicationRuleSpectraS3Response.AzureDataReplicationRule, logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -767,6 +817,7 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(client, "WithQueryParam(\"type\", request.DataReplicationRuleType.String())."));
         assertTrue(containsNormalized(client, "WithOptionalQueryParam(\"max_blob_part_size_in_bytes\", networking.Int64PtrToStrPtr(request.MaxBlobPartSizeInBytes))."));
         assertTrue(containsNormalized(client, "WithOptionalQueryParam(\"replicate_deletes\", networking.BoolPtrToStrPtr(request.ReplicateDeletes))."));
+        assertTrue(containsNormalized(client, "return models.NewPutAzureDataReplicationRuleSpectraS3Response(response, client.Logger)"));
     }
 
     @Test
@@ -799,11 +850,11 @@ public class GoFunctionalTests {
 
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewDeleteJobCreatedNotificationRegistrationSpectraS3Response(webResponse WebResponse) (*DeleteJobCreatedNotificationRegistrationSpectraS3Response, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewDeleteJobCreatedNotificationRegistrationSpectraS3Response(webResponse WebResponse, logger sdk_log.Logger) (*DeleteJobCreatedNotificationRegistrationSpectraS3Response, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{204}"));
         assertTrue(containsNormalized(responseCode, "return &DeleteJobCreatedNotificationRegistrationSpectraS3Response{Headers: webResponse.Header()}, nil"));
 
-        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse)"));
+        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse, logger sdk_log.Logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -821,6 +872,7 @@ public class GoFunctionalTests {
 
         assertTrue(containsNormalized(client, "WithHttpVerb(HTTP_VERB_DELETE)."));
         assertTrue(containsNormalized(client, "WithPath(\"/_rest_/job_created_notification_registration/\"+request.NotificationId)."));
+        assertTrue(containsNormalized(client, "return models.NewDeleteJobCreatedNotificationRegistrationSpectraS3Response(response, client.Logger)"));
     }
 
     @Test
@@ -864,11 +916,11 @@ public class GoFunctionalTests {
 
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewPutMultiPartUploadPartResponse(webResponse WebResponse) (*PutMultiPartUploadPartResponse, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewPutMultiPartUploadPartResponse(webResponse WebResponse, logger sdk_log.Logger) (*PutMultiPartUploadPartResponse, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "return &PutMultiPartUploadPartResponse{Headers: webResponse.Header()}, nil"));
 
-        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse)"));
+        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse, logger sdk_log.Logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -955,11 +1007,11 @@ public class GoFunctionalTests {
 
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewPutObjectResponse(webResponse WebResponse) (*PutObjectResponse, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewPutObjectResponse(webResponse WebResponse, logger sdk_log.Logger) (*PutObjectResponse, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "return &PutObjectResponse{Headers: webResponse.Header()}, nil"));
 
-        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse)"));
+        assertFalse(containsNormalized(responseCode, "parse(webResponse WebResponse, logger sdk_log.Logger)"));
 
         // Verify response payload type file was not generated
         final String typeCode = codeGenerator.getTypeCode();
@@ -1092,10 +1144,10 @@ public class GoFunctionalTests {
 
         assertTrue(containsNormalized(responseCode, "MasterObjectList MasterObjectList"));
 
-        assertTrue(containsNormalized(responseCode, "func (putBulkJobSpectraS3Response *PutBulkJobSpectraS3Response) parse(webResponse WebResponse) error {"));
-        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &putBulkJobSpectraS3Response.MasterObjectList)"));
+        assertTrue(containsNormalized(responseCode, "func (putBulkJobSpectraS3Response *PutBulkJobSpectraS3Response) parse(webResponse WebResponse, logger sdk_log.Logger) error {"));
+        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &putBulkJobSpectraS3Response.MasterObjectList, logger)"));
 
-        assertTrue(containsNormalized(responseCode, "func NewPutBulkJobSpectraS3Response(webResponse WebResponse) (*PutBulkJobSpectraS3Response, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewPutBulkJobSpectraS3Response(webResponse WebResponse, logger sdk_log.Logger) (*PutBulkJobSpectraS3Response, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "case 200:"));
         assertTrue(containsNormalized(responseCode, "var body PutBulkJobSpectraS3Response"));
@@ -1179,10 +1231,10 @@ public class GoFunctionalTests {
 
         assertTrue(containsNormalized(responseCode, "MasterObjectList MasterObjectList"));
 
-        assertTrue(containsNormalized(responseCode, "func (getBulkJobSpectraS3Response *GetBulkJobSpectraS3Response) parse(webResponse WebResponse) error {"));
-        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &getBulkJobSpectraS3Response.MasterObjectList)"));
+        assertTrue(containsNormalized(responseCode, "func (getBulkJobSpectraS3Response *GetBulkJobSpectraS3Response) parse(webResponse WebResponse, logger sdk_log.Logger) error {"));
+        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &getBulkJobSpectraS3Response.MasterObjectList, logger)"));
 
-        assertTrue(containsNormalized(responseCode, "func NewGetBulkJobSpectraS3Response(webResponse WebResponse) (*GetBulkJobSpectraS3Response, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewGetBulkJobSpectraS3Response(webResponse WebResponse, logger sdk_log.Logger) (*GetBulkJobSpectraS3Response, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "case 200:"));
         assertTrue(containsNormalized(responseCode, "var body GetBulkJobSpectraS3Response"));
@@ -1254,10 +1306,10 @@ public class GoFunctionalTests {
 
         assertTrue(containsNormalized(responseCode, "MasterObjectList MasterObjectList"));
 
-        assertTrue(containsNormalized(responseCode, "func (verifyBulkJobSpectraS3Response *VerifyBulkJobSpectraS3Response) parse(webResponse WebResponse) error {"));
-        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &verifyBulkJobSpectraS3Response.MasterObjectList)"));
+        assertTrue(containsNormalized(responseCode, "func (verifyBulkJobSpectraS3Response *VerifyBulkJobSpectraS3Response) parse(webResponse WebResponse, logger sdk_log.Logger) error {"));
+        assertTrue(containsNormalized(responseCode, "return parseResponsePayload(webResponse, &verifyBulkJobSpectraS3Response.MasterObjectList, logger)"));
 
-        assertTrue(containsNormalized(responseCode, "func NewVerifyBulkJobSpectraS3Response(webResponse WebResponse) (*VerifyBulkJobSpectraS3Response, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewVerifyBulkJobSpectraS3Response(webResponse WebResponse, logger sdk_log.Logger) (*VerifyBulkJobSpectraS3Response, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "case 200:"));
         assertTrue(containsNormalized(responseCode, "var body VerifyBulkJobSpectraS3Response"));
@@ -1342,7 +1394,7 @@ public class GoFunctionalTests {
         assertTrue(containsNormalized(responseCode, "BlobChecksums map[int64]string"));
         assertTrue(containsNormalized(responseCode, "Headers *http.Header"));
 
-        assertTrue(containsNormalized(responseCode, "func NewHeadObjectResponse(webResponse WebResponse) (*HeadObjectResponse, error) {"));
+        assertTrue(containsNormalized(responseCode, "func NewHeadObjectResponse(webResponse WebResponse, logger sdk_log.Logger) (*HeadObjectResponse, error) {"));
         assertTrue(containsNormalized(responseCode, "expectedStatusCodes := []int{200}"));
         assertTrue(containsNormalized(responseCode, "checksumType, err := getBlobChecksumType(webResponse.Header())"));
         assertTrue(containsNormalized(responseCode, "checksumMap, err := getBlobChecksumMap(webResponse.Header())"));

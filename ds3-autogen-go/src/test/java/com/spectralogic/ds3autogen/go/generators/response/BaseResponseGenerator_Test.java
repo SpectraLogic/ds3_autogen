@@ -167,7 +167,7 @@ public class BaseResponseGenerator_Test {
     @Test
     public void toPayloadResponseCode_Test() {
         final String expectedGoCode = "var body ResponseName\n" +
-                "\t\tif err := body.parse(webResponse); err != nil {\n" +
+                "\t\tif err := body.parse(webResponse, logger); err != nil {\n" +
                 "\t\t\treturn nil, err\n" +
                 "\t\t}\n" +
                 "\t\tbody.Headers = webResponse.Header()\n" +
@@ -238,7 +238,7 @@ public class BaseResponseGenerator_Test {
     @Test
     public void toResponseCode_Test() {
         final String expectedGoCode = "var body ResponseName\n" +
-                "\t\tif err := body.parse(webResponse); err != nil {\n" +
+                "\t\tif err := body.parse(webResponse, logger); err != nil {\n" +
                 "\t\t\treturn nil, err\n" +
                 "\t\t}\n" +
                 "\t\tbody.Headers = webResponse.Header()\n" +
@@ -267,7 +267,7 @@ public class BaseResponseGenerator_Test {
     public void toResponseCodeList_Test() {
         final ImmutableList<ResponseCode> expectedCodes = ImmutableList.of(
                 new ResponseCode(200, "var body ResponseName\n" +
-                        "\t\tif err := body.parse(webResponse); err != nil {\n" +
+                        "\t\tif err := body.parse(webResponse, logger); err != nil {\n" +
                         "\t\t\treturn nil, err\n" +
                         "\t\t}\n" +
                         "\t\tbody.Headers = webResponse.Header()\n" +
@@ -329,8 +329,8 @@ public class BaseResponseGenerator_Test {
 
     @Test
     public void toParseResponseMethod_WithDereference_Test() {
-        final String expected = "func (modelName *ModelName) parse(webResponse WebResponse) error {\n" +
-                "\treturn parseResponsePayload(webResponse, &modelName.TestType)\n" +
+        final String expected = "func (modelName *ModelName) parse(webResponse WebResponse, logger sdk_log.Logger) error {\n" +
+                "\treturn parseResponsePayload(webResponse, &modelName.TestType, logger)\n" +
                 "}";
 
         final Ds3ResponseCode responseCode = new Ds3ResponseCode(
@@ -348,8 +348,8 @@ public class BaseResponseGenerator_Test {
 
     @Test
     public void toParseResponseMethod_WithoutDereference_Test() {
-        final String expected = "func (modelName *ModelName) parse(webResponse WebResponse) error {\n" +
-                "\treturn parseResponsePayload(webResponse, modelName.TestType)\n" +
+        final String expected = "func (modelName *ModelName) parse(webResponse WebResponse, logger sdk_log.Logger) error {\n" +
+                "\treturn parseResponsePayload(webResponse, modelName.TestType, logger)\n" +
                 "}";
 
         final Ds3ResponseCode responseCode = new Ds3ResponseCode(

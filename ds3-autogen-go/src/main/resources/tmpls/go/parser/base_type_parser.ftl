@@ -1,5 +1,5 @@
 
-func (${modelName?uncap_first} *${modelName?cap_first}) parse(xmlNode *XmlNode, aggErr *AggregateError) {
+func (${modelName?uncap_first} *${modelName?cap_first}) parse(xmlNode *XmlNode, aggErr *AggregateError, logger sdk_log.Logger) {
 <#if helper.hasContent(attributes) == true>
 	// Parse Attributes
 	for _, attr := range xmlNode.Attrs {
@@ -9,7 +9,7 @@ func (${modelName?uncap_first} *${modelName?cap_first}) parse(xmlNode *XmlNode, 
 			${attr.parsingCode}
 </#list>
 		default:
-			log.Printf("WARNING: unable to parse unknown attribute '%s' while parsing ${modelName}.", attr.Name.Local)
+			logger.Warningf("unable to parse unknown attribute '%s' while parsing ${modelName}.", attr.Name.Local)
 		}
 	}
 </#if>
@@ -23,7 +23,7 @@ func (${modelName?uncap_first} *${modelName?cap_first}) parse(xmlNode *XmlNode, 
 			${child.parsingCode}
 </#list>
 		default:
-			log.Printf("WARNING: unable to parse unknown xml tag '%s' while parsing ${modelName}.", child.XMLName.Local)
+			logger.Warningf("unable to parse unknown xml tag '%s' while parsing ${modelName}.", child.XMLName.Local)
 		}
 	}
 </#if>

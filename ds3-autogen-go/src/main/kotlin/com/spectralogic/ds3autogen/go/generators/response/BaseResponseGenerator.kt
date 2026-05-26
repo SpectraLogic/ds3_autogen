@@ -45,7 +45,16 @@ open class BaseResponseGenerator : ResponseModelGenerator<Response>, ResponseMod
         val parseResponseMethod = toParseResponseMethod(name, payloadStruct, ds3Request.ds3ResponseCodes)
         val responseCodes = toResponseCodeList(ds3Request.ds3ResponseCodes, name)
 
-        return Response(name, payloadStruct, payloadFields, expectedCodes, parseResponseMethod, responseCodes)
+        val response = Response(name, payloadStruct, payloadFields, expectedCodes, parseResponseMethod, responseCodes)
+        response.includeLogger = includeLogger()
+        return response
+    }
+
+    /**
+     * Determines if the logger should be included in the response constructor and parse method
+     */
+    open fun includeLogger(): Boolean {
+        return true
     }
 
     /**
@@ -92,8 +101,8 @@ open class BaseResponseGenerator : ResponseModelGenerator<Response>, ResponseMod
 
         val modelName = name.decapitalize()
         val dereference = toDereferenceResponsePayload(payloadStruct)
-        return "func ($modelName *$name) parse(webResponse WebResponse) error {\n" +
-                goIndent(1) + "return parseResponsePayload(webResponse, $dereference$modelName.$elementName)\n" +
+        return "func ($modelName *$name) parse(webResponse WebResponse, logger sdk_log.Logger) error {\n" +
+                goIndent(1) + "return parseResponsePayload(webResponse, $dereference$modelName.$elementName, logger)\n" +
                 "}"
     }
 
@@ -170,7 +179,7 @@ open class BaseResponseGenerator : ResponseModelGenerator<Response>, ResponseMod
      */
     fun toPayloadResponseCode(code: Int, responseName: String): ResponseCode {
         val parseResponse = "var body $responseName\n" +
-                goIndent(2) + "if err := body.parse(webResponse); err != nil {\n" +
+                goIndent(2) + "if err := body.parse(webResponse, logger); err != nil {\n" +
                 goIndent(3) + "return nil, err\n" +
                 goIndent(2) + "}\n" +
                 goIndent(2) + "body.Headers = webResponse.Header()\n" +

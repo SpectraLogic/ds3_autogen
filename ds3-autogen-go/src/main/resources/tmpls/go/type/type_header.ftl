@@ -6,5 +6,5 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
-	"log"
+	"github.com/SpectraLogic/ds3_go_sdk/sdk_log"
 )

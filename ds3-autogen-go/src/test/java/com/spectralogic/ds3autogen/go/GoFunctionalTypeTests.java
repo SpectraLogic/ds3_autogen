@@ -154,9 +154,9 @@ public class GoFunctionalTypeTests {
         assertTrue(containsNormalized(typeCode, "jobCompletedNotificationPayload.CancelOccurred = parseBool(child.Content, aggErr)"));
         assertTrue(containsNormalized(typeCode, "jobCompletedNotificationPayload.JobId = parseString(child.Content)"));
         assertTrue(containsNormalized(typeCode, "jobCompletedNotificationPayload.NotificationGenerationDate = parseString(child.Content)"));
-        assertTrue(containsNormalized(typeCode, "jobCompletedNotificationPayload.ObjectsNotPersisted = parseBulkObjectSlice(\"Object\", child.Children, aggErr)"));
+        assertTrue(containsNormalized(typeCode, "jobCompletedNotificationPayload.ObjectsNotPersisted = parseBulkObjectSlice(\"Object\", child.Children, aggErr, logger)"));
         assertTrue(containsNormalized(typeCode, "jobCompletedNotificationPayload.ListedElements = append(jobCompletedNotificationPayload.ListedElements, model)"));
-        assertTrue(containsNormalized(typeCode, "log.Printf(\"WARNING: unable to parse unknown xml tag '%s' while parsing JobCompletedNotificationPayload.\", child.XMLName.Local)"));
+        assertTrue(containsNormalized(typeCode, "logger.Warningf(\"unable to parse unknown xml tag '%s' while parsing JobCompletedNotificationPayload.\", child.XMLName.Local)"));
     }
 
     @Test
@@ -225,10 +225,10 @@ public class GoFunctionalTypeTests {
         assertTrue(containsNormalized(typeCode, "parseEnumFromString(attr.Value, &job.Status, aggErr)"));
         assertTrue(containsNormalized(typeCode, "job.UserId = attr.Value"));
         assertTrue(containsNormalized(typeCode, "job.UserName = parseNullableStringFromString(attr.Value)"));
-        assertTrue(containsNormalized(typeCode, "log.Printf(\"WARNING: unable to parse unknown attribute '%s' while parsing Job.\", attr.Name.Local)"));
+        assertTrue(containsNormalized(typeCode, "logger.Warningf(\"unable to parse unknown attribute '%s' while parsing Job.\", attr.Name.Local)"));
 
-        assertTrue(containsNormalized(typeCode, "job.Nodes = parseJobNodeSlice(\"Node\", child.Children, aggErr)"));
-        assertTrue(containsNormalized(typeCode, "log.Printf(\"WARNING: unable to parse unknown xml tag '%s' while parsing Job.\", child.XMLName.Local)"));
+        assertTrue(containsNormalized(typeCode, "job.Nodes = parseJobNodeSlice(\"Node\", child.Children, aggErr, logger)"));
+        assertTrue(containsNormalized(typeCode, "logger.Warningf(\"unable to parse unknown xml tag '%s' while parsing Job.\", child.XMLName.Local)"));
     }
 
     @Test
@@ -258,7 +258,7 @@ public class GoFunctionalTypeTests {
         assertTrue(containsNormalized(typeCode, "jobNode.HttpPort = parseNullableIntFromString(attr.Value, aggErr)"));
         assertTrue(containsNormalized(typeCode, "jobNode.HttpsPort = parseNullableIntFromString(attr.Value, aggErr)"));
         assertTrue(containsNormalized(typeCode, "jobNode.Id = attr.Value"));
-        assertTrue(containsNormalized(typeCode, "log.Printf(\"WARNING: unable to parse unknown attribute '%s' while parsing JobNode.\", attr.Name.Local)"));
+        assertTrue(containsNormalized(typeCode, "logger.Warningf(\"unable to parse unknown attribute '%s' while parsing JobNode.\", attr.Name.Local)"));
     }
 
     @Test
@@ -283,9 +283,9 @@ public class GoFunctionalTypeTests {
 
         assertTrue(containsNormalized(typeCode, "case \"Job\":"));
         assertTrue(containsNormalized(typeCode, "var model Job"));
-        assertTrue(containsNormalized(typeCode, "model.parse(&child, aggErr)"));
+        assertTrue(containsNormalized(typeCode, "model.parse(&child, aggErr, logger)"));
         assertTrue(containsNormalized(typeCode, "jobList.Jobs = append(jobList.Jobs, model)"));
-        assertTrue(containsNormalized(typeCode, "log.Printf(\"WARNING: unable to parse unknown xml tag '%s' while parsing JobList.\", child.XMLName.Local)"));
+        assertTrue(containsNormalized(typeCode, "logger.Warningf(\"unable to parse unknown xml tag '%s' while parsing JobList.\", child.XMLName.Local)"));
     }
 
     @Test
@@ -314,7 +314,7 @@ public class GoFunctionalTypeTests {
         // Verify type parser code was generated
         assertTrue(containsNormalized(typeCode, "case \"CommonPrefixes\":"));
         assertTrue(containsNormalized(typeCode, "var prefixes []string"));
-        assertTrue(containsNormalized(typeCode, "prefixes = parseStringSlice(\"Prefix\", child.Children, aggErr)"));
+        assertTrue(containsNormalized(typeCode, "prefixes = parseStringSlice(\"Prefix\", child.Children, aggErr, logger)"));
         assertTrue(containsNormalized(typeCode, "listBucketResult.CommonPrefixes = append(listBucketResult.CommonPrefixes, prefixes...)"));
 
         assertTrue(containsNormalized(typeCode, "listBucketResult.CreationDate = parseNullableString(child.Content)"));
@@ -326,6 +326,6 @@ public class GoFunctionalTypeTests {
         assertTrue(containsNormalized(typeCode, "listBucketResult.Objects = append(listBucketResult.Objects, model)"));
         assertTrue(containsNormalized(typeCode, "listBucketResult.Prefix = parseNullableString(child.Content)"));
         assertTrue(containsNormalized(typeCode, "listBucketResult.Truncated = parseBool(child.Content, aggErr)"));
-        assertTrue(containsNormalized(typeCode, "log.Printf(\"WARNING: unable to parse unknown xml tag '%s' while parsing ListBucketResult.\", child.XMLName.Local)"));
+        assertTrue(containsNormalized(typeCode, "logger.Warningf(\"unable to parse unknown xml tag '%s' while parsing ListBucketResult.\", child.XMLName.Local)"));
     }
 }

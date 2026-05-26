@@ -1327,4 +1327,22 @@ public class Ds3ModelFixtures {
                 ImmutableList.of(OPERATION_PARAM) //required params
         );
     }
+
+    public static Ds3Request getCompleteBlobRequest() {
+        return new Ds3Request(
+                "com.spectralogic.s3.server.handler.reqhandler.amazons3.CompleteBlobRequestHandler",
+                HttpVerb.POST,
+                Classification.amazons3,
+                Requirement.REQUIRED,
+                Requirement.REQUIRED,
+                null,
+                null,
+                null,
+                null,
+                false,
+                null,
+                ImmutableList.of(),
+                ImmutableList.of(new Ds3Param("Blob", "java.util.UUID", false))
+        );
+    }
 }

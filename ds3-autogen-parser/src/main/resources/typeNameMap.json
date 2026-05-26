@@ -1,6 +1,10 @@
 {
   "TypeNameMap": [
     {
+      "ContractName": "FakeJobChunkApiBean",
+      "SdkName": "JobChunk"
+    },
+    {
       "ContractName": "BlobApiBean",
       "SdkName": "BulkObject"
     },

@@ -34,9 +34,18 @@ import java.util.*
 open class BaseCommandGenerator : CommandModelGenerator, CommandGeneratorUtil {
 
     override fun generate(ds3Request: Ds3Request): Command {
-        return Command(
+        val command = Command(
                 ClientGeneratorUtil.toCommandName(ds3Request.name),
                 toRequestBuildLines(ds3Request))
+        command.includeLogger = includeLogger()
+        return command
+    }
+
+    /**
+     * Determines if the logger should be passed to the response constructor
+     */
+    open fun includeLogger(): Boolean {
+        return true
     }
 
     /**

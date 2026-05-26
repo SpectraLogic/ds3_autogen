@@ -19,4 +19,6 @@ import com.google.common.collect.ImmutableList
 
 data class Command(
         val name: String,
-        val requestBuildLine: ImmutableList<RequestBuildLine>)
+        val requestBuildLine: ImmutableList<RequestBuildLine>) {
+    var includeLogger: Boolean = true
+}
