@@ -91,7 +91,10 @@ data class ParseChildNodeAsSlice(
         val childType: String) : ParseElement {
 
     override val parsingCode: String
-        get() { return "$modelName.$paramName = parse${childType}Slice(\"$childXmlTag\", child.Children, aggErr, logger)" }
+        get() {
+            val parseChildType = if (childType == "UUID") "String" else childType
+            return "$modelName.$paramName = parse${parseChildType}Slice(\"$childXmlTag\", child.Children, aggErr, logger)"
+        }
 }
 
 /**

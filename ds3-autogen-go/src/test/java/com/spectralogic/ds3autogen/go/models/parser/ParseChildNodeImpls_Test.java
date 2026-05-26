@@ -67,6 +67,16 @@ public class ParseChildNodeImpls_Test {
     }
 
     @Test
+    public void ParseChildUUIDNodeAsStringSliceTest() {
+        final String childTag = "ChildTag";
+        final String expected = String.format("%s.%s = parse%sSlice(\"%s\", child.Children, aggErr, logger)", MODEL_NAME, PARAM_NAME, "String", childTag);
+
+        final ParseElement parseElement = new ParseChildNodeAsSlice(XML_TAG, childTag, MODEL_NAME, PARAM_NAME, "UUID");
+        assertThat(parseElement.getXmlTag(), is(XML_TAG));
+        assertThat(parseElement.getParsingCode(), is(expected));
+    }
+
+    @Test
     public void ParseChildNodeAddToSliceTest() {
         final String expected = String.format("var model %s\n" +
                 "\t\t\tmodel.parse(&child, aggErr, logger)\n" +
