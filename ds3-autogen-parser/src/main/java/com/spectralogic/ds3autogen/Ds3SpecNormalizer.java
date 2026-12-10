@@ -21,6 +21,7 @@ import com.spectralogic.ds3autogen.api.models.apispec.Ds3Request;
 import com.spectralogic.ds3autogen.api.models.apispec.Ds3ResponseCode;
 import com.spectralogic.ds3autogen.converters.TypeConverter;
 
+import static com.spectralogic.ds3autogen.converters.MergeDuplicateTypesConverter.mergeDuplicateTypes;
 import static com.spectralogic.ds3autogen.converters.NameConverter.renameRequests;
 import static com.spectralogic.ds3autogen.converters.RemoveDollarSignConverter.removeDollarSigns;
 import static com.spectralogic.ds3autogen.converters.RemoveSpectraInternalConverter.removeInternalRequestsFromSpec;
@@ -48,7 +49,9 @@ public final class Ds3SpecNormalizer {
     public static Ds3ApiSpec convertSpec(
             final Ds3ApiSpec spec,
             final boolean generateInternal) {
-        verifySingleResponsePayloadRequests(spec.getRequests());
+        final Ds3ApiSpec mergedSpec = mergeDuplicateTypes(spec); //Merges known subset/superset response type pairs for backwards compatibility
+
+        verifySingleResponsePayloadRequests(mergedSpec.getRequests());
 
         final TypeConverter typeConverter = new TypeConverter();
 
@@ -57,7 +60,7 @@ public final class Ds3SpecNormalizer {
                 renameRequests( //Rename requests from RequestHandler to Request
                 convertResponseTypes( //Converts response types with components into new encapsulating types
                 removeDollarSigns( //Converts all type names containing '$' into proper type names
-                removeInternalRequestsFromSpec(spec, generateInternal)))))); //Removes/keeps spectra internal requests
+                removeInternalRequestsFromSpec(mergedSpec, generateInternal)))))); //Removes/keeps spectra internal requests
     }
 
     /**

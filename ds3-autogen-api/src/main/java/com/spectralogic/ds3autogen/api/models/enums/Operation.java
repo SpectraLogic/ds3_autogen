@@ -33,6 +33,7 @@ public enum Operation {
     IMPORT,
     INSPECT,
     MARK_FOR_COMPACTION,
+    MODIFY_LEASE,
     ONLINE,
     PAIR_BACK,
     REGENERATE_SECRET_KEY,
