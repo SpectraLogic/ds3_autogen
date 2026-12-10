@@ -33,6 +33,10 @@ public class MergeDuplicateTypesConverter_Test {
     private static final String SUPERSET_TYPE = "com.spectralogic.s3.server.handler.reqhandler.spectrads3.object.BaseGetObjectsRequestHandler$S3ObjectWithSize";
     private static final String TARGET_TYPE = "com.spectralogic.s3.server.handler.reqhandler.spectrads3.object.S3Object";
 
+    private static final String OLD_TAPE_TYPE = "com.spectralogic.s3.common.dao.domain.tape.Tape";
+    private static final String DETAILED_TAPE_TYPE = "com.spectralogic.s3.common.dao.domain.tape.DetailedTape";
+    private static final String NAMED_DETAILED_TAPE_TYPE = "com.spectralogic.s3.server.handler.reqhandler.spectrads3.tape.GetTapesRequestHandler$NamedDetailedTape";
+
     @Test
     public void renameType_UnknownType_Test() {
         assertThat(renameType(null), is((String) null));
@@ -51,6 +55,44 @@ public class MergeDuplicateTypesConverter_Test {
         assertThat(
                 renameType("com.spectralogic.s3.server.domain.DetailedTapeLibrary"),
                 is("com.spectralogic.s3.server.domain.TapeLibrary"));
+
+        assertThat(renameType(DETAILED_TAPE_TYPE), is(OLD_TAPE_TYPE));
+        assertThat(renameType(NAMED_DETAILED_TAPE_TYPE), is(OLD_TAPE_TYPE));
+    }
+
+    @Test
+    public void mergeTypesInTypeMap_TapePair_RemovesOldSubsetAndDuplicateSuperset_RenamesDetailedTape_Test() {
+        final Ds3Type oldTapeType = new Ds3Type(
+                OLD_TAPE_TYPE,
+                ImmutableList.of(new Ds3Element("BarCode", "java.lang.String", null, false)));
+
+        final Ds3Type detailedTapeType = new Ds3Type(
+                DETAILED_TAPE_TYPE,
+                ImmutableList.of(
+                        new Ds3Element("BarCode", "java.lang.String", null, false),
+                        new Ds3Element("DriveId", "java.util.UUID", null, false)));
+
+        final Ds3Type namedDetailedTapeType = new Ds3Type(
+                NAMED_DETAILED_TAPE_TYPE,
+                ImmutableList.of(
+                        new Ds3Element("BarCode", "java.lang.String", null, false),
+                        new Ds3Element("DriveId", "java.util.UUID", null, false)));
+
+        final ImmutableMap<String, Ds3Type> typeMap = ImmutableMap.of(
+                OLD_TAPE_TYPE, oldTapeType,
+                DETAILED_TAPE_TYPE, detailedTapeType,
+                NAMED_DETAILED_TAPE_TYPE, namedDetailedTapeType);
+
+        final ImmutableMap<String, Ds3Type> result = mergeTypesInTypeMap(typeMap);
+
+        assertThat(result.size(), is(1));
+        assertTrue(result.containsKey(OLD_TAPE_TYPE));
+        assertFalse(result.containsKey(DETAILED_TAPE_TYPE));
+        assertFalse(result.containsKey(NAMED_DETAILED_TAPE_TYPE));
+
+        final Ds3Type mergedType = result.get(OLD_TAPE_TYPE);
+        assertThat(mergedType.getName(), is(OLD_TAPE_TYPE));
+        assertThat(mergedType.getElements().size(), is(2));
     }
 
     @Test
@@ -148,6 +190,62 @@ public class MergeDuplicateTypesConverter_Test {
         final Ds3ResponseCode responseCode = result.getDs3ResponseCodes().get(0);
         assertThat(responseCode.getDs3ResponseTypes().size(), is(1));
         assertThat(responseCode.getDs3ResponseTypes().get(0).getComponentType(), is(TARGET_TYPE));
+    }
+
+    @Test
+    public void mergeTypesInRequest_TapePair_RenamesSingleResponseType_Test() {
+        //Mirrors GetTapeRequestHandler: a single response type (no duplicate), just needs renaming
+        final Ds3Request request = new Ds3Request(
+                "com.spectralogic.s3.server.handler.reqhandler.spectrads3.tape.GetTapeRequestHandler",
+                HttpVerb.GET,
+                Classification.spectrads3,
+                null,
+                null,
+                Action.SHOW,
+                Resource.TAPE,
+                ResourceType.SINGLETON,
+                null,
+                false,
+                ImmutableList.of(
+                        new Ds3ResponseCode(200, ImmutableList.of(
+                                new Ds3ResponseType(DETAILED_TAPE_TYPE, null)))),
+                null,
+                null);
+
+        final Ds3Request result = mergeTypesInRequest(request);
+
+        assertThat(result.getDs3ResponseCodes().size(), is(1));
+        final Ds3ResponseCode responseCode = result.getDs3ResponseCodes().get(0);
+        assertThat(responseCode.getDs3ResponseTypes().size(), is(1));
+        assertThat(responseCode.getDs3ResponseTypes().get(0).getType(), is(OLD_TAPE_TYPE));
+    }
+
+    @Test
+    public void mergeTypesInRequest_TapesPair_RenamesArrayResponseType_Test() {
+        //Mirrors GetTapesRequestHandler: a single array response type referencing NamedDetailedTape
+        final Ds3Request request = new Ds3Request(
+                "com.spectralogic.s3.server.handler.reqhandler.spectrads3.tape.GetTapesRequestHandler",
+                HttpVerb.GET,
+                Classification.spectrads3,
+                null,
+                null,
+                Action.LIST,
+                Resource.TAPE,
+                ResourceType.NON_SINGLETON,
+                null,
+                false,
+                ImmutableList.of(
+                        new Ds3ResponseCode(200, ImmutableList.of(
+                                new Ds3ResponseType("array", NAMED_DETAILED_TAPE_TYPE)))),
+                null,
+                null);
+
+        final Ds3Request result = mergeTypesInRequest(request);
+
+        assertThat(result.getDs3ResponseCodes().size(), is(1));
+        final Ds3ResponseCode responseCode = result.getDs3ResponseCodes().get(0);
+        assertThat(responseCode.getDs3ResponseTypes().size(), is(1));
+        assertThat(responseCode.getDs3ResponseTypes().get(0).getComponentType(), is(OLD_TAPE_TYPE));
     }
 
     @Test

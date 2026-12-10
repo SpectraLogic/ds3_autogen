@@ -50,16 +50,24 @@ public final class MergeDuplicateTypesConverter {
      * content (its Ds3Type) is kept and renamed to this resulting name,
      * while the subset type's content is discarded (see {@link #TYPES_TO_REMOVE}).
      */
-    protected static final ImmutableMap<String, String> TYPE_RENAME_MAP = ImmutableMap.of(
-            "com.spectralogic.s3.common.dao.domain.ds3.S3Object",
-            "com.spectralogic.s3.server.handler.reqhandler.spectrads3.object.S3Object",
-            "com.spectralogic.s3.server.handler.reqhandler.spectrads3.object.BaseGetObjectsRequestHandler$S3ObjectWithSize",
-            "com.spectralogic.s3.server.handler.reqhandler.spectrads3.object.S3Object",
+    protected static final ImmutableMap<String, String> TYPE_RENAME_MAP = ImmutableMap.<String, String>builder()
+            .put("com.spectralogic.s3.common.dao.domain.ds3.S3Object",
+                    "com.spectralogic.s3.server.handler.reqhandler.spectrads3.object.S3Object")
+            .put("com.spectralogic.s3.server.handler.reqhandler.spectrads3.object.BaseGetObjectsRequestHandler$S3ObjectWithSize",
+                    "com.spectralogic.s3.server.handler.reqhandler.spectrads3.object.S3Object")
 
-            "com.spectralogic.s3.common.dao.domain.tape.TapeLibrary",
-            "com.spectralogic.s3.server.domain.TapeLibrary",
-            "com.spectralogic.s3.server.domain.DetailedTapeLibrary",
-            "com.spectralogic.s3.server.domain.TapeLibrary");
+            .put("com.spectralogic.s3.common.dao.domain.tape.TapeLibrary",
+                    "com.spectralogic.s3.server.domain.TapeLibrary")
+            .put("com.spectralogic.s3.server.domain.DetailedTapeLibrary",
+                    "com.spectralogic.s3.server.domain.TapeLibrary")
+
+            //DetailedTape and NamedDetailedTape are identical supersets of the old Tape type.
+            //DetailedTape's content is kept (see TYPES_TO_REMOVE) and renamed back to Tape's old name.
+            .put("com.spectralogic.s3.common.dao.domain.tape.DetailedTape",
+                    "com.spectralogic.s3.common.dao.domain.tape.Tape")
+            .put("com.spectralogic.s3.server.handler.reqhandler.spectrads3.tape.GetTapesRequestHandler$NamedDetailedTape",
+                    "com.spectralogic.s3.common.dao.domain.tape.Tape")
+            .build();
 
     /**
      * The subset type names whose Ds3Type content should be removed entirely
@@ -68,7 +76,11 @@ public final class MergeDuplicateTypesConverter {
      */
     protected static final ImmutableSet<String> TYPES_TO_REMOVE = ImmutableSet.of(
             "com.spectralogic.s3.common.dao.domain.ds3.S3Object",
-            "com.spectralogic.s3.common.dao.domain.tape.TapeLibrary");
+            "com.spectralogic.s3.common.dao.domain.tape.TapeLibrary",
+            //Old subset Tape type: its content is discarded in favor of DetailedTape's superset content.
+            "com.spectralogic.s3.common.dao.domain.tape.Tape",
+            //Duplicate superset of DetailedTape: only DetailedTape's content is kept (renamed to Tape).
+            "com.spectralogic.s3.server.handler.reqhandler.spectrads3.tape.GetTapesRequestHandler$NamedDetailedTape");
 
     /**
      * Merges known subset/superset type pairs within the Ds3ApiSpec, renaming
